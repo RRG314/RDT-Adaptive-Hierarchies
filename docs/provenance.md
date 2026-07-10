@@ -29,6 +29,7 @@ The shared idea is recursive subdivision with depth/path metadata. The supported
 | `src/rdt_adaptive_hierarchy/applications/cover.py` | deterministic coverage experiments promoted into package code | active |
 | `src/rdt_adaptive_hierarchy/applications/residual_sampler.py` | residual sampling experiments | research-only |
 | `src/rdt_adaptive_hierarchy/applications/geometry_validation.py` | recursive-depth geometry validation experiments | experimental |
+| `src/rdt_adaptive_hierarchy/applications/phase_controller.py` | local phase/hysteresis controller derived from the spatial-index phase idea | research-only |
 
 ## Related Repositories
 

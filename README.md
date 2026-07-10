@@ -15,6 +15,11 @@ The two main applications in this repo are:
 
 The repo also includes bounded experimental modules for recursive-depth geometry validation, residual sampling, and shell diagnostics. Those modules are documented as limited research tools, not headline claims.
 
+The local phase-controller work belongs here as a research controller, not in
+the spatial-index API yet. It uses stable recursive regions, local phase
+labels, and hysteresis to decide when a region should remain flat, use a grid,
+or use an adaptive structure. See [docs/phase_controller.md](docs/phase_controller.md).
+
 ![Stable label inheritance mechanism](https://raw.githubusercontent.com/RRG314/RDT-Adaptive-Hierarchies/main/docs/figures/rdt_stable_label_mechanism.svg)
 
 ## Origin
@@ -213,6 +218,7 @@ GitHub Actions runs tests on Python 3.11 and 3.12, executes public examples, run
 |---|---|
 | `src/rdt_adaptive_hierarchy/core/` | Core cells, hierarchy, labels, metrics, coverage, refinement, validation. |
 | `src/rdt_adaptive_hierarchy/applications/` | Stable partitioning, RDT-cover, residual sampler, geometry validation, shell diagnostics. |
+| `src/rdt_adaptive_hierarchy/applications/phase_controller.py` | Experimental local phase/hysteresis controller; not a spatial query backend. |
 | `src/rdt_adaptive_hierarchy/baselines/` | Jump Hash, virtual-node hashing, rendezvous hashing, Morton, Hilbert, H3, S2, geohash, grid, random, Sobol, Latin hypercube, Hypothesis-targeted coverage. |
 | `src/rdt_adaptive_hierarchy/benchmarks/` | Runnable benchmark entry points. |
 | `examples/` | Short scripts that show the public API. |
@@ -257,6 +263,9 @@ RDT should be compared against those methods before stronger public claims. Hilb
 This is a pre-release research package. It is ready for technical review, reproduction, and focused development. It is not ready for broad claims of general superiority.
 
 The best next development target is `rdt-stable-partition`, followed by `rdt-cover`. Residual sampling, shell drift, and codec-related ideas should stay experimental until they beat stronger baselines on real tasks.
+
+The phase-controller direction should also stay experimental until it is tested
+as a real query backend in the companion spatial-index repository.
 
 ## Citation
 

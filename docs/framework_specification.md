@@ -68,6 +68,26 @@ RDT-cover generates test points from:
 
 RDT+Sobol combines those edge cases with Sobol fill. The hybrid is useful when both edge discovery and low-discrepancy fill matter.
 
+## Local Phase Controller
+
+The experimental local phase controller treats active hierarchy regions as
+persistent decision units. For each region, a measured state vector records
+point count, query count, query selectivity, update fraction, density variation,
+and memory pressure. A deterministic cost model assigns one of:
+
+- `flat`,
+- `grid`,
+- `adaptive`.
+
+If the best estimated phase differs from the previous phase, the controller
+switches only when the benefit exceeds a hysteresis/uncertainty/migration
+barrier. This prevents small timing changes from repeatedly flipping a region
+between regimes.
+
+The controller does not perform spatial queries in this package. It is a
+research bridge from stable hierarchy metadata toward a later local-phase
+spatial index.
+
 ## Metrics
 
 Movement cost is the fraction of points whose label changes between two partitions.
@@ -77,4 +97,3 @@ Locality cost is within-cell variance divided by global variance. Lower is bette
 Load imbalance is the maximum nonempty bucket count divided by the mean nonempty bucket count. A value of `1.0` is perfectly balanced.
 
 Coverage discovery is the number of predeclared edge-case classes found by a generated set.
-

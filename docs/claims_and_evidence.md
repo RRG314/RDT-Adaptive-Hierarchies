@@ -87,3 +87,18 @@ Evidence: the separate [RDT Spatial Index](https://github.com/RRG314/rdt-spatial
 Allowed wording: RDT spatial indexing is a related implementation branch and should be evaluated in its own repository against KDTree, grid, R-tree/BVH, H3/S2/geohash, and workload-specific baselines.
 
 Forbidden wording: RDT Adaptive Hierarchies replaces standard spatial indexes.
+
+## Local Phase Controller Claim
+
+Claim status: research controller only.
+
+Evidence: `LocalPhaseController` has deterministic unit tests for flat/grid/adaptive
+assignment, hysteresis, and local-region phase differences. It does not yet
+execute spatial queries or prove end-to-end speedup.
+
+Allowed wording: the hierarchy package contains an experimental local
+phase/hysteresis controller that can be used to design later spatial-index
+experiments.
+
+Forbidden wording: the phase controller is a faster spatial index, a learned
+index replacement, or a released public query backend.

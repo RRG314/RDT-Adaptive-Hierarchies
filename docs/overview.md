@@ -22,6 +22,8 @@ Everything else is intentionally narrower:
 
 - residual sampling is research-only,
 - shell drift is diagnostic-only,
+- local phase control is research-only until it becomes a measured spatial
+  query backend,
 - recursive-depth geometry validation is a bounded known-form check,
 - recursive delta preprocessing is not an active public module,
 - broad entropy, crypto, physics, biology, retrieval, and compression claims are outside this package.
@@ -68,7 +70,7 @@ These are real benchmark numbers, not goals. They are also bounded numbers: stab
 
 The repo includes failure and limitation evidence because that is part of making the project credible.
 
-Residual sampling loses to greedy top-residual selection on a real California Housing residual field. Shell drift does not consistently beat simple baselines. Recursive delta preprocessing helps ramp-like data but not general text or CSV compression. Raw spatial-index work belongs in the companion [RDT Spatial Index](https://github.com/RRG314/rdt-spatial-index) repository and should be evaluated with range-query and kNN benchmarks.
+Residual sampling loses to greedy top-residual selection on a real California Housing residual field. Shell drift does not consistently beat simple baselines. Recursive delta preprocessing helps ramp-like data but not general text or CSV compression. Raw spatial-index work belongs in the companion [RDT Spatial Index](https://github.com/RRG314/rdt-spatial-index) repository and should be evaluated with range-query and kNN benchmarks. The phase-controller work stays here because it is currently about stable region identity and hysteresis, not query execution.
 
 Those results do not make RDT useless. They make the useful claim sharper: RDT is currently best treated as a stable recursive partition and deterministic coverage framework, not a universal algorithm.
 
@@ -78,5 +80,6 @@ Those results do not make RDT useless. They make the useful claim sharper: RDT i
 2. `docs/framework_specification.md` for formal objects and operations.
 3. `results/README.md` for the evidence snapshot and interpretation.
 4. `docs/claims_and_evidence.md` for allowed claim wording and failure conditions.
-5. `docs/reproducibility.md` for commands and datasets.
-6. `paper/outline.md` for the methods-paper plan.
+5. `docs/phase_controller.md` for the boundary between local phase control and spatial indexing.
+6. `docs/reproducibility.md` for commands and datasets.
+7. `paper/outline.md` for the methods-paper plan.

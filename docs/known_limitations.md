@@ -15,3 +15,9 @@ Shell drift does not beat simple baselines yet. It should be treated as a diagno
 The recursive delta codec is not an active public package module. It is preserved as evidence of a narrow transform idea because it helps ramp-like bytes, but real text and CSV corpora favor standard compressors.
 
 Raw RDT spatial indexing is handled in the companion [RDT Spatial Index](https://github.com/RRG314/rdt-spatial-index) repository. This package cites that work for provenance and comparison context, but does not claim to replace KDTree, grid, R-tree, H3, S2, or other mature spatial-index systems.
+
+The local phase controller is not a spatial index. It chooses abstract local
+regimes using a simple cost model and hysteresis. It still needs measured
+query-backend costs, moving-workload benchmarks, migration accounting, and
+oracle-regret comparisons before it can be promoted into the companion
+spatial-index repository.

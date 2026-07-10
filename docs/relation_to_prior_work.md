@@ -24,6 +24,18 @@ KDTree, quadtree, octree, R-tree, and BVH methods all use spatial hierarchy. RDT
 
 The practical spatial-index branch of this research line lives in the companion repository [RDT Spatial Index](https://github.com/RRG314/rdt-spatial-index). That repository is the right place to evaluate `RDTIndex`, `RDTFastIndex`, optimized backends, range-query behavior, and kNN-oriented workloads. This repository cites it for provenance and comparison context, but keeps its own public claim focused on stable resize partitioning rather than replacing KDTree, grid, R-tree, H3, S2, or other mature spatial-index systems.
 
+## Workload-Aware And Phase-Like Index Selection
+
+Workload-aware spatial indexes and learned spatial indexes already study data
+skew, query skew, construction cost, selectivity, and index selection. A plain
+global switch between flat scan, grid, and tree-like indexes would therefore be
+too close to existing index-selection work to serve as the main novelty.
+
+The phase-controller direction in this repository is narrower: stable recursive
+regions keep identity while local phase labels change only when predicted gain
+exceeds uncertainty and migration cost. That local hysteresis mechanism is the
+piece to test before any spatial-index promotion.
+
 ## Adaptive Mesh Refinement
 
 Adaptive mesh refinement refines numerical grids where more resolution is needed. RDT residual sampling is related in spirit but does not yet have full PDE/PINN training evidence. It remains research-only.

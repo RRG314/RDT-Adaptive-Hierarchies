@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Added experimental `LocalPhaseController` in
+  `src/rdt_adaptive_hierarchy/applications/phase_controller.py`.
+- Added tests for local flat/grid/adaptive assignment, hysteresis, and
+  region-level phase differences.
+- Added documentation that phase/hysteresis work belongs in this hierarchy
+  package until it becomes a measured spatial-query backend in the companion
+  `rdt-spatial-index` repository.
+- Kept the phase controller out of the top-level public API.
+
 ## 0.1.0 - 2026-05-18
 
 - Created the initial public research package for RDT Adaptive Hierarchies.
